@@ -1,4 +1,4 @@
-{% set version = "2.1.2" %}
+{% set version = "2.2.2" %}
 
 package:
   name: xgems
@@ -6,11 +6,11 @@ package:
 
 source:
   url: https://github.com/gemshub/xgems/archive/v{{ version }}.tar.gz
-  sha256: 6206533e1f3462e0cff377bdb628213a4e6f0f864af98431904058781075b32e
+  sha256: 13160354385b37b0bbf79e1642e8602cc888b4189b19bf3ee06186fe6faf1130
 
 build:
-  number: 1
-  skip: true  # [win and vc<14]
+  number: 0
+  skip: true  # [linux_aarch64 or linux_ppc64le or py==315]  # no gems3k 5 for these
 
 requirements:
   build:
@@ -18,46 +18,46 @@ requirements:
     - {{ compiler('c') }}
     - {{ stdlib('c') }}
     - cmake
-    - ninja  # [win]
-    - make   # [unix]
+    - ninja
     - python  # [win or osx]
     - pip  # [win or osx]
     - setuptools  # [win or osx]
     - wheel  # [win or osx]
-
   host:
     - python
     - pip
     - setuptools
     - wheel
     - pybind11
+    - numpy
     - eigen >=3.4.0
     - spdlog
-    - gems3k
-    - thermofun
-
+    - nlohmann_json
+    - gems3k >=5.2.3  # with the Optima solver built in
+    - thermofun >=0.7.1,<1
   run:
     - python
-    - gems3k
-    - thermofun
+    - numpy
+    - gems3k >=5.2.3
+    - thermofun >=0.7.1,<1
 
 test:
   commands:
-    - cat ${SRC_DIR}/conda_test_runner.sh  # [unix]
-    - test -d ${PREFIX}/include/xGEMS  # [unix]
     - test -f ${PREFIX}/include/xGEMS/ChemicalEngine.hpp  # [unix]
-    - if exist %LIBRARY_PREFIX%\include\xGEMS\ChemicalEngine.hpp (exit 0) else (exit 1)  # [win]
+    - if not exist %LIBRARY_PREFIX%\include\xGEMS\ChemicalEngine.hpp exit /b 1  # [win]
+    - python -c "import xgems, sys; sys.exit(0 if xgems.ChemicalEngineDicts.builtWithOptima() else 1)"
   imports:
-    - xgems  # [win]
-    - xgems  # [linux]
+    - xgems
 
 about:
   home: https://github.com/gemshub/xgems
   license: LGPL-3.0-or-later
   license_family: LGPL
-  license_file: LICENSE
-  summary: The next-generation of C++ and Python API for GEMS geochemical modeling tool.
-  doc_url: https://github.com/gemshub/xgems
+  license_file:
+    - COPYING
+    - COPYING.LESSER
+  summary: C++ and Python interface to the GEMS3K chemical equilibrium solver, with the Optima solver modes.
+  doc_url: https://xgems.readthedocs.io
   dev_url: https://github.com/gemshub/xgems
 
 extra:
