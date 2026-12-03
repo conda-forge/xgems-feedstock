@@ -1,4 +1,4 @@
-{% set version = "2.2.2" %}
+{% set version = "2.3.0" %}
 
 package:
   name: xgems
@@ -6,11 +6,11 @@ package:
 
 source:
   url: https://github.com/gemshub/xgems/archive/v{{ version }}.tar.gz
-  sha256: 13160354385b37b0bbf79e1642e8602cc888b4189b19bf3ee06186fe6faf1130
+  sha256: f4bae02e30a994b5c9b3db0b1919166d1f25e4670c02bf218bd1078f1358d403
 
 build:
   number: 0
-  skip: true  # [linux_aarch64 or linux_ppc64le or py==315]  # no gems3k 5 for these
+  skip: true  # [linux_aarch64 or linux_ppc64le or py==315]
 
 requirements:
   build:
