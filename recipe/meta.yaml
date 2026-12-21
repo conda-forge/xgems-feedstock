@@ -1,4 +1,4 @@
-{% set version = "2.4.0" %}
+{% set version = "2.5.0" %}
 
 package:
   name: xgems
@@ -6,7 +6,7 @@ package:
 
 source:
   url: https://github.com/gemshub/xgems/archive/v{{ version }}.tar.gz
-  sha256: 30e7d667a8f81381808a8380320774f5a769ec2a71394254af3c3b17d38053b4
+  sha256: 511b7249ed748fdc5e1cda2cff967d914ffc4fe64ff31e485b99a300679eb43d
 
 build:
   number: 0
@@ -33,19 +33,19 @@ requirements:
     - eigen >=3.4.0
     - spdlog
     - nlohmann_json
-    - gems3k >=5.4.0  # with the Optima solver built in
+    - gems3k >=5.4.3  # with the Optima solver built in
     - thermofun >=2.1.1,<3
   run:
     - python
     - numpy
-    - gems3k >=5.4.0
+    - gems3k >=5.4.3
     - thermofun >=2.1.1,<3
 
 test:
   commands:
     - test -f ${PREFIX}/include/xGEMS/ChemicalEngine.hpp  # [unix]
     - if not exist %LIBRARY_PREFIX%\include\xGEMS\ChemicalEngine.hpp exit /b 1  # [win]
-    - python -c "import xgems, sys; sys.exit(0 if xgems.ChemicalEngineDicts.builtWithOptima() else 1)"
+    - python -c "import xgems, sys; sys.exit(0 if xgems.ChemicalEngine.builtWithOptima() and xgems.ChemicalEngine.builtWithThermoFun() else 1)"
   imports:
     - xgems
 
