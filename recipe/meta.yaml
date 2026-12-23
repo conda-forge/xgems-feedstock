@@ -1,4 +1,4 @@
-{% set version = "2.5.0" %}
+{% set version = "2.6.0" %}
 
 package:
   name: xgems
@@ -6,11 +6,11 @@ package:
 
 source:
   url: https://github.com/gemshub/xgems/archive/v{{ version }}.tar.gz
-  sha256: 511b7249ed748fdc5e1cda2cff967d914ffc4fe64ff31e485b99a300679eb43d
+  sha256: 71adb59920492e4630c8a279c133b50ad99c707b92bd2b12583a71677e2923e3
 
 build:
   number: 0
-  skip: true  # [linux_aarch64 or linux_ppc64le or py==315]
+  skip: true  # [linux_aarch64 or linux_ppc64le]
 
 requirements:
   build:
@@ -33,12 +33,12 @@ requirements:
     - eigen >=3.4.0
     - spdlog
     - nlohmann_json
-    - gems3k >=5.4.3  # with the Optima solver built in
+    - gems3k >=5.4.6  # with the Optima solver built in
     - thermofun >=2.1.1,<3
   run:
     - python
     - numpy
-    - gems3k >=5.4.3
+    - gems3k >=5.4.6
     - thermofun >=2.1.1,<3
 
 test:
